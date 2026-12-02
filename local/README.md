@@ -47,12 +47,49 @@ volume.
 
 ```bash
 cd client
-npm install          # first time only
+npm ci               # first time only
 npm start            # serves http://localhost:3000  (hash-routed)
 ```
 
 - Home:       <http://localhost:3000/#/>
 - API Access: <http://localhost:3000/#/api-access>
+
+## Check the production client without live data
+
+From `client/`, run `npm ci && npm test && npm run build`. Then serve the
+built files at a non-root mount:
+
+```bash
+python3 -m http.server 4180 --bind 127.0.0.1
+```
+
+In another terminal, from `local/`, run:
+
+```bash
+npm install
+BASE=http://127.0.0.1:4180/build/ node smoke-client.mjs
+```
+
+The test uses headless Chrome (`CHROME` overrides the executable path) and
+intercepts backend requests with synthetic records. It verifies a lookup and
+CSV export, a summary table and Manhattan canvas, a populated Plotly Q-Q trace,
+a gzip download and its fallback link, and Swagger operations. This is not a
+production dataset or deployment test. Stop the local server with Ctrl-C.
+
+### React 19 / Vite feature verification (2026-12-02)
+
+| Check | Evidence |
+| --- | --- |
+| Before migration (`c68f4154`, React 16 / CRA) | 64 existing Jest tests passed. Four additional fixture checks passed against the unchanged source: lookup results, Q-Q data, mirrored Manhattan series, and phenotype download. Headless Chrome exercised the built site under `/build/`, including actual CSV and gzip downloads. |
+| Feature branch (`react-n-vite-loe`) | React / React DOM 19.3.1, Vite 8.4.1: 68 Vitest tests passed in 16 files, with JUnit output. The same browser flows passed on the Vite dev server, the production bundle at `/` and `/build/`, and the Docker-built Apache site. Both dev proxies forwarded paths and query strings to a local test backend. |
+| Independent verification | Matt ran `BASE=http://127.0.0.1:4186/ node smoke-client.mjs` against the rebuilt feature bundle. Lookup and CSV, Manhattan and Q-Q results, gzip download and fallback link, and Swagger all passed without uncaught errors. The earlier `findDOMNode` crash came from React Bootstrap 1.x overlay handling; the feature uses the 2.x bindings with Bootstrap 4 stylesheet and markup. |
+| Accessibility spot check | With the same local fixtures and external scripts blocked, axe reported no WCAG A/AA violations on feature Home or expanded API Access with Try It Out. Baseline Home had none; baseline API Access reported ten accessible-name mismatches. This is not a full accessibility audit. |
+
+These checks use synthetic associations, not PLCO data. Before promotion,
+repeat a known lookup, compare displayed counts and plots, and download the
+expected files on an authorized data-backed feature deployment. At verification
+time the GitHub `dev` environment allowed `dev*` branches or tags, not this
+feature branch. No shared tier was deployed and no merge was performed.
 
 ## Run the accessibility audit
 

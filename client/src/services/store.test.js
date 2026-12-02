@@ -27,7 +27,6 @@ describe('Store Module', function() {
       },
       qqPlot: {
         loadingQQPlot: false,
-        lambdaGC: null,
         sampleSize: null,
         qqplotData: [],
         qqplotLayout: {},

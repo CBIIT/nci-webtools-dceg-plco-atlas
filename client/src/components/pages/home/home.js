@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Card from "react-bootstrap/Card";
-import { CardDeck } from "react-bootstrap";
 import "./home.scss";
 
 export function Home({ links }) {
@@ -77,7 +76,7 @@ export function Home({ links }) {
         className="container align-middle text-center"
         style={{ marginTop: "70px" }}
       >
-        <CardDeck>
+        <div className="card-deck">
           {links
             .filter((item) => item.cardTitle)
             .map(
@@ -85,7 +84,7 @@ export function Home({ links }) {
                 { exact, route, action, title, cardTitle, cardText, image },
                 index
               ) => (
-                <>
+                <React.Fragment key={title}>
                   <Card
                     key={title}
                     className="mb-5 align-self-center"
@@ -144,10 +143,10 @@ export function Home({ links }) {
                     </Card.Footer>
                   </Card>
                   <div className="d-lg-none w-100"></div>
-                </>
+                </React.Fragment>
               )
             )}
-        </CardDeck>
+        </div>
       </div>
       <div className="bg-white text-center">
         <div

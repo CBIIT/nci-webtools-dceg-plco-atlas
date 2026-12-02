@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import LoadingOverlay from 'react-loading-overlay';
-import { plotOverlayConfig } from '../../../controls/table/table';
+import { LoadingOverlay } from '../../../controls/loading-overlay/loading-overlay';
 import { query } from '../../../../services/query';
 import { ManhattanPlot as Plot } from '../../../plots/custom/manhattan-plot/manhattan-plot';
 import { Icon } from '../../../controls/icon/icon';
@@ -1007,7 +1006,7 @@ export function ManhattanPlot({
           position: 'relative',
           marginTop: '2.5rem'
         }}>
-        {loading && <LoadingOverlay active={loading} {...plotOverlayConfig} />}
+        <LoadingOverlay active={loading} />
         <div className="manhattan-plot" ref={plotPlaceholderContainer} />
       </div>
     );
@@ -1016,34 +1015,33 @@ export function ManhattanPlot({
   return (
     <div
       style={{ display: hasData() ? 'block' : 'none', position: 'relative', minWidth: '800px' }}>
-      {loading && <LoadingOverlay active={loading} {...plotOverlayConfig} />}
+      <LoadingOverlay active={loading} />
 
       <div className="d-flex align-items-center justify-content-between mx-4 mt-3">
         <div
           className="d-flex align-items-center"
           style={{ visibility: selectedChromosome ? 'visible' : 'hidden' }}>
-          <a
-            href="javascript:void(0)"
+          <button type="button" className="btn btn-link p-0"
             onClick={e => onAllChromosomeSelected && onAllChromosomeSelected()}>
             All Chromosomes
-          </a>
+          </button>
 
           {zoomStack.length ? (
             <>
               <Icon name="arrow-left" className="mx-2 opacity-50" width="10" />
-              <a href="javascript:void(0)" onClick={e => {
+              <button type="button" className="btn btn-link p-0" onClick={e => {
                 resetZoom();
                 onChromosomeSelected && onChromosomeSelected(selectedChromosome)
               }}>
                 Chromosome {selectedChromosome}
-              </a>
+              </button>
             </>
           ) : null}
 
           {zoomStack.length > 1 ? (
             <>
               <Icon name="arrow-left" className="mx-2 opacity-50" width="10" />
-              <a href="javascript:void(0)" onClick={zoomOut}>
+              <button type="button" className="btn btn-link p-0" onClick={zoomOut}>
                 Previous Zoom
                 {(() => {
                   let bounds = zoomStack[zoomStack.length - 2].bounds;
@@ -1051,18 +1049,16 @@ export function ManhattanPlot({
                     bounds.xMax / 1e6
                   ).toPrecision(4)} MB)`;
                 })()}
-              </a>
+              </button>
             </>
           ) : null}
           <Icon name="arrow-left" className="mx-2 opacity-50" width="10" />
         </div>
 
-        <a
-          rel="tooltip"
-          href="javascript:void(0)"
+        <button type="button" className="btn btn-link p-0"
           onClick={e => plot.current.exportPng(2000, 3000, getFilename())}>
           Export
-        </a>
+        </button>
       </div>
 
       <div
@@ -1112,11 +1108,9 @@ export function ManhattanPlot({
               className="btn-collapse"
               onClick={e => setGenePlotCollapsed(!genePlotCollapsed)}>
               {genePlotCollapsed ? (
-                <a
-                  href="javascript:void(0)"
-                  className="d-flex-inline align-items-center mr-5">
+                <span className="text-primary d-flex-inline align-items-center mr-5">
                   Show Gene Plot
-                </a>
+                </span>
               ) : (
                 <Icon name="angle-up" width="10" title="Hide Gene Plot" />
               )}

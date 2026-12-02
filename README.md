@@ -5,9 +5,8 @@
 
 #### Install Dependencies
 ```bash
-npm install
-cd client
-npm install
+(cd server && npm install)
+(cd client && npm ci)
 ```
 
 #### Create Configuration File
@@ -19,6 +18,7 @@ cp config.example.json config.json
 
 #### Start Server
 ```bash
+cd server
 npm start
 # Server runs on port 9000 by default
 ```

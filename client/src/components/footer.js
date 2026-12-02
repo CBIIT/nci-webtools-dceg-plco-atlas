@@ -24,8 +24,8 @@ export function getFooterMetadata(versionString, deploymentDate) {
 
 export default function Footer() {
   const { version, date } = getFooterMetadata(
-    process.env.REACT_APP_VERSION,
-    process.env.REACT_APP_DEPLOYMENT_DATE
+    import.meta.env.VITE_APP_VERSION,
+    import.meta.env.VITE_APP_DEPLOYMENT_DATE
   );
 
   return (

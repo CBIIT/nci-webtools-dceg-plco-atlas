@@ -13,8 +13,11 @@ export function ErrorModal(props) {
       data-testid="ErrorModal"
       show={error.visible}
       onHide={closeErrorModal}>
-      <Modal.Header closeButton>
+      <Modal.Header>
         <Modal.Title>Error</Modal.Title>
+        <button type="button" className="close" aria-label="Close" onClick={closeErrorModal}>
+          <span aria-hidden="true">&times;</span>
+        </button>
       </Modal.Header>
 
       <Modal.Body>

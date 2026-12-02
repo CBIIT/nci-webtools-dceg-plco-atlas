@@ -14,7 +14,7 @@ import {
   updateHeatmap,
   drawHeatmap
 } from '../../../../services/actions';
-import { RootContext } from '../../../..';
+import { RootContext } from '../../../../root-context';
 
 export function PhenotypeCorrelations() {
   const dispatch = useDispatch();

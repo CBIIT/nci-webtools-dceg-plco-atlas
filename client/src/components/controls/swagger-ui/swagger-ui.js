@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
-import SwaggerUi from 'swagger-ui';
-import 'swagger-ui/dist/swagger-ui.css';
+import React, { useEffect, useRef } from 'react';
+import SwaggerUi from 'swagger-ui-dist/swagger-ui-bundle.js';
+import 'swagger-ui-dist/swagger-ui.css';
 
 // Swagger UI generates its own DOM, which ships with several Section 508 / WCAG
 // gaps: copy-to-clipboard / request-body controls and parameter <select>
@@ -59,11 +59,13 @@ function patchAccessibility(root) {
 }
 
 export const SwaggerUI = ({ spec }) => {
+    const host = useRef(null);
     useEffect(() => {
-        const container = document.getElementById('swaggerContainer');
+        const container = document.createElement('div');
+        host.current.appendChild(container);
 
         SwaggerUi({
-            dom_id: '#swaggerContainer',
+            domNode: container,
             spec: spec,
             presets: [SwaggerUi.presets.apis],
             onComplete: () => patchAccessibility(container),
@@ -85,8 +87,9 @@ export const SwaggerUI = ({ spec }) => {
         return () => {
             cancelAnimationFrame(frame);
             observer.disconnect();
+            container.remove();
         };
-    });
+    }, [spec]);
 
-    return <div id="swaggerContainer" />;
+    return <div id="swaggerContainer" ref={host} />;
 };

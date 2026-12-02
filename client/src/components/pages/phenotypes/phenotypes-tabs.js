@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Tab, Tabs } from 'react-bootstrap';
-import paginationFactory from 'react-bootstrap-table2-paginator';
 
 import {
   updateBrowsePhenotypes,
@@ -15,12 +14,7 @@ import {
   PieChart,
   PhenotypesRelated
 } from './phenotypes-charts';
-import {
-  Table,
-  paginationSizeSelector,
-  paginationText,
-  paginationButton
-} from '../../controls/table/table';
+import { Table, paginationText } from '../../controls/table/table';
 import { LoadingOverlay } from '../../controls/loading-overlay/loading-overlay';
 import { ButtonGroup } from '../../controls/button-group/button-group';
 
@@ -108,15 +102,13 @@ export function PhenotypesTabs(props) {
         keyField="id"
         data={data}
         columns={columns}
-        pagination={paginationFactory({
+        pagination={{
           showTotal: phenotypeData.frequency
             ? phenotypeData.frequency.length > 0
             : false,
           sizePerPageList: [25, 50, 100],
-          paginationTotalRenderer: paginationText('record', 'records'),
-          sizePerPageRenderer: paginationSizeSelector,
-          pageButtonRenderer: paginationButton
-        })}
+          paginationTotalRenderer: paginationText('record', 'records')
+        }}
       />
     );
   };
@@ -222,13 +214,11 @@ export function PhenotypesTabs(props) {
           keyField="id"
           data={data}
           columns={columns}
-          pagination={paginationFactory({
+          pagination={{
             showTotal: data ? data.length > 0 : false,
             sizePerPageList: [25, 50, 100],
-            paginationTotalRenderer: paginationText('record', 'records'),
-            sizePerPageRenderer: paginationSizeSelector,
-            pageButtonRenderer: paginationButton
-          })}
+            paginationTotalRenderer: paginationText('record', 'records')
+          }}
         />
       </div>
     );

@@ -1,6 +1,9 @@
 import React from 'react';
-import Plot from 'react-plotly.js';
+import createPlotlyComponent from 'react-plotly.js/factory';
+import Plotly from 'plotly.js/dist/plotly.min.js';
 import './plotly-wrapper.scss';
+
+const Plot = createPlotlyComponent(Plotly);
 
 export const PlotlyWrapper = params => {
   return (

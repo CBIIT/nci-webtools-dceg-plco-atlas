@@ -31,11 +31,12 @@ export const ShareLink = props => {
     );
   };
 
-  const sharePopover = () => {
+  const sharePopover = ({ arrowProps, ...overlayProps }) => {
     return (
-      <Popover id="share-link-popover">
+      <Popover {...overlayProps} id="share-link-popover" className="bs-popover-auto"
+        arrowProps={{ ...arrowProps, className: 'arrow' }}>
         <LoadingOverlay active={displayCopied} content={'Copied!'} />
-        <Popover.Content>
+        <div className="popover-body">
           <div
             className="text-center"
             style={{
@@ -64,7 +65,7 @@ export const ShareLink = props => {
                 // value={window.location.href}
                 value={
                   props.shareID
-                    ? window.location.origin + '/#/link/' + props.shareID
+                    ? `${window.location.origin}${window.location.pathname}#/link/${props.shareID}`
                     : window.location.href
                 }
                 type="text"
@@ -83,7 +84,7 @@ export const ShareLink = props => {
               </div>
             </div>
           </div>
-        </Popover.Content>
+        </div>
       </Popover>
     );
   };
@@ -93,8 +94,7 @@ export const ShareLink = props => {
       trigger="click"
       placement="bottom"
       rootClose
-      shouldUpdatePosition
-      overlay={sharePopover()}
+      overlay={sharePopover}
       transition={false}>
       <div>
         <Button

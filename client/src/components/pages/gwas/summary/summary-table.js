@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Overlay, OverlayTrigger, Tooltip } from 'react-bootstrap';
+import { OverlayTrigger } from 'react-bootstrap';
+import { BootstrapTooltip as Tooltip } from '../../../controls/tooltip/bootstrap-tooltip';
 import {
   updateKey,
   updateSummaryTable,
@@ -9,17 +10,10 @@ import {
   fetchSummarySnpTable
 } from '../../../../services/actions';
 import { Icon } from '../../../controls/icon/icon';
-import {
-  Table,
-  paginationText,
-  paginationSizeSelector,
-  paginationButton,
-  loadingOverlay
-} from '../../../controls/table/table';
-import paginationFactory from 'react-bootstrap-table2-paginator';
+import { Table, paginationText } from '../../../controls/table/table';
 import { asTitleCase } from './utils';
 import { asQueryString, query, root } from '../../../../services/query';
-import { RootContext } from '../../../..';
+import { RootContext } from '../../../../root-context';
 
 export function SummaryResultsTable() {
   const dispatch = useDispatch();
@@ -319,21 +313,18 @@ export function SummaryResultsTable() {
     data: summaryTables.tables[key].results,
     columns: columns.filter(c => columnFilter(c, key)),
     onTableChange: (type, ev) => handleTableChange(key, type, ev),
-    overlay: loadingOverlay,
     defaultSorted: [{
       dataField: summaryTables.tables[key].orderBy || 'p_value',
       order: summaryTables.tables[key].order || 'asc'
     }],
-    pagination: paginationFactory({
+    pagination: {
       page: summaryTables.tables[key].page,
       sizePerPage: summaryTables.tables[key].pageSize,
       totalSize: summaryTables.tables[key].resultsCount,
       showTotal: summaryTables.tables[key].results.length > 0,
       sizePerPageList: [10, 25, 50, 100],
-      paginationTotalRenderer: paginationText('variant', 'variants'),
-      sizePerPageRenderer: paginationSizeSelector,
-      pageButtonRenderer: paginationButton
-    })
+      paginationTotalRenderer: paginationText()
+    }
   });
 
   const showPhenotypeNames = isPairwise && selectedPhenotypes.length == 2;

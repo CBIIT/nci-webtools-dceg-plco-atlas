@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import '@testing-library/jest-dom/extend-expect';
 import { render, screen } from '@testing-library/react';
 import Footer, {
   getFooterMetadata,
@@ -9,10 +8,7 @@ import Footer, {
 } from './footer';
 
 describe('footer metadata', () => {
-  afterEach(() => {
-    delete process.env.REACT_APP_VERSION;
-    delete process.env.REACT_APP_DEPLOYMENT_DATE;
-  });
+  afterEach(() => vi.unstubAllEnvs());
 
   it('preserves release and development version formats', () => {
     expect(parseVersion('GWASExplorer_2.2.3_20260904')).toBe('2.2.3');
@@ -37,8 +33,8 @@ describe('footer metadata', () => {
   });
 
   it('renders explicit build metadata', () => {
-    process.env.REACT_APP_VERSION = 'GWASExplorer_2.2.3_20260904';
-    process.env.REACT_APP_DEPLOYMENT_DATE = '2026-10-06';
+    vi.stubEnv('VITE_APP_VERSION', 'GWASExplorer_2.2.3_20260904');
+    vi.stubEnv('VITE_APP_DEPLOYMENT_DATE', '2026-10-06');
 
     render(<Footer />);
 
@@ -47,8 +43,8 @@ describe('footer metadata', () => {
   });
 
   it('renders a stable fallback when deployment date is unavailable', () => {
-    process.env.REACT_APP_VERSION = 'dev';
-    delete process.env.REACT_APP_DEPLOYMENT_DATE;
+    vi.stubEnv('VITE_APP_VERSION', 'dev');
+    vi.stubEnv('VITE_APP_DEPLOYMENT_DATE', undefined);
 
     render(<Footer />);
 
@@ -67,10 +63,10 @@ describe('footer build configuration', () => {
     );
 
     expect(dockerfile).toContain('ARG REACT_APP_VERSION=docker');
-    expect(dockerfile).toContain('ENV REACT_APP_VERSION=${REACT_APP_VERSION}');
+    expect(dockerfile).toContain('ENV VITE_APP_VERSION=${REACT_APP_VERSION}');
     expect(dockerfile).toContain('ARG REACT_APP_DEPLOYMENT_DATE=Unknown');
     expect(dockerfile).toContain(
-      'ENV REACT_APP_DEPLOYMENT_DATE=${REACT_APP_DEPLOYMENT_DATE}'
+      'ENV VITE_APP_DEPLOYMENT_DATE=${REACT_APP_DEPLOYMENT_DATE}'
     );
   });
 

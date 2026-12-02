@@ -17,7 +17,7 @@ import { query } from '../../../services/query';
 import { BubbleChart as Plot } from '../../plots/custom/bubble-chart/bubble-chart';
 import { LoadingOverlay } from '../../controls/loading-overlay/loading-overlay';
 import { Icon } from '../../controls/icon/icon';
-import { RootContext } from '../../..';
+import { RootContext } from '../../../root-context';
 
 export function Phenotypes() {
   const dispatch = useDispatch();
@@ -367,11 +367,10 @@ export function Phenotypes() {
           />
           {messages &&
             messages.map(({ type, content }) => (
-              <Alert
-                className="mt-3"
-                variant={type}
-                onClose={clearMessages}
-                dismissible>
+              <Alert key={content} className="mt-3 alert-dismissible" variant={type}>
+                <button type="button" className="close" aria-label="Close" onClick={clearMessages}>
+                  <span aria-hidden="true">&times;</span>
+                </button>
                 {content}
               </Alert>
             ))}
@@ -404,11 +403,10 @@ export function Phenotypes() {
               {breadCrumb.length > 0 &&
                 breadCrumb.map((item, idx) => (
                   <span className="" key={'crumb-' + item.data.id}>
-                    <a
-                      href="javascript:void(0)"
+                    <button type="button" className="btn btn-link p-0 align-baseline"
                       onClick={_ => crumbClick(item, idx)}>
                       {idx === 0 ? 'All Phenotypes' : item.data.display_name}
-                    </a>
+                    </button>
                     <Icon
                       name="arrow-left"
                       className="mx-2 opacity-50"

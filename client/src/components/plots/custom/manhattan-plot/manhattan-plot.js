@@ -1,5 +1,5 @@
-import * as saveAs from 'file-saver';
-import * as clone from 'lodash.clonedeep';
+import saveAs from 'file-saver';
+import clone from 'lodash.clonedeep';
 import {
   canvasToBlob,
   debounce,

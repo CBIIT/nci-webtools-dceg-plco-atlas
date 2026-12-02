@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Button, OverlayTrigger, Tooltip } from 'react-bootstrap';
+import { Button, OverlayTrigger } from 'react-bootstrap';
+import { BootstrapTooltip as Tooltip } from '../../controls/tooltip/bootstrap-tooltip';
 import { TreeSelect } from '../../controls/tree-select/tree-select';
 import { updateBrowsePhenotypes } from '../../../services/actions';
 

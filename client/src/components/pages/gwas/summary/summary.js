@@ -27,7 +27,7 @@ import {
 } from '../../../../services/actions';
 import { query } from '../../../../services/query';
 import './summary.scss';
-import { RootContext } from '../../../..';
+import { RootContext } from '../../../../root-context';
 
 export function SummaryResults() {
   const dispatch = useDispatch();

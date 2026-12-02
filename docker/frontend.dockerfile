@@ -20,9 +20,6 @@ RUN test "$(node -v)" = 'v24.22.1' || (echo "Expected Node v24.22.1, got: $(node
 # The lockfile is generated with npm 10
 RUN npm install --global npm@10.8.2 --no-audit --no-fund
 
-# The lockfile is generated with npm 10
-RUN npm install --global npm@10.8.2 --no-audit --no-fund
-
 RUN mkdir /client
 
 WORKDIR /client
@@ -32,12 +29,11 @@ COPY client/package*.json /client/
 RUN npm ci
 
 COPY client/ /client/
-COPY client/.env.development /client/.env.development
 
 ARG REACT_APP_VERSION=docker
 ARG REACT_APP_DEPLOYMENT_DATE=Unknown
-ENV REACT_APP_VERSION=${REACT_APP_VERSION}
-ENV REACT_APP_DEPLOYMENT_DATE=${REACT_APP_DEPLOYMENT_DATE}
+ENV VITE_APP_VERSION=${REACT_APP_VERSION}
+ENV VITE_APP_DEPLOYMENT_DATE=${REACT_APP_DEPLOYMENT_DATE}
 
 RUN npm run build \
    && mkdir -p /var/www/html/ \

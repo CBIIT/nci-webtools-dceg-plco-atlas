@@ -202,9 +202,9 @@ export const TreeSelect = forwardRef(
             }}
             type="checkbox"
             checked={isSelected(node)}
-            ref={current => 
-              current && (current.indeterminate = isIndeterminate(node))
-            }
+            ref={current => {
+              if (current) current.indeterminate = isIndeterminate(node);
+            }}
             disabled={isDisabled(node) || (singleSelect && node.children && node.children.length)}
             onChange={e => setSelected(node, e.target.checked)}
           />
@@ -238,9 +238,9 @@ export const TreeSelect = forwardRef(
               id="checkbox-select-all"
               type="checkbox"
               checked={isSelected(root.current)}
-              ref={current =>
-                current && (current.indeterminate = isIndeterminate(root))
-              }
+              ref={current => {
+                if (current) current.indeterminate = isIndeterminate(root.current);
+              }}
               onChange={e => setSelected(root.current, e.target.checked)}
               aria-label="Select/Deselect all"
               title={singleSelect ? 'Only one phenotype can be selected' : 'Select/deselect all'}

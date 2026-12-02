@@ -8,7 +8,7 @@ import { Button } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { TreeSelect } from '../../controls/tree-select/tree-select';
 import { updateDownloads } from '../../../services/actions';
-import { RootContext } from '../../../index';
+import { RootContext } from '../../../root-context';
 
 export function Downloads() {
   const dispatch = useDispatch();
@@ -135,7 +135,7 @@ export function Downloads() {
 
               <ul>
                 {selectedPhenotypes.map(e => (
-                  <li>
+                  <li key={e.name}>
                     <a
                       href={generateLink(e.name)}
                       target="_blank"

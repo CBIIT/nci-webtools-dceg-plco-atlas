@@ -160,9 +160,7 @@ export function QQPlot({ onVariantLookup }) {
               <div className="text-secondary">
                 <small>
                   Click on Point or
-                  <a
-                    href="javascript:void(0)"
-                    className="mx-1"
+                  <button type="button" className="btn btn-link p-0 mx-1 align-baseline"
                     onClick={async _ => {
                       const response = await query('variants', {
                         columns: ['chromosome', 'position', 'snp'],
@@ -181,7 +179,7 @@ export function QQPlot({ onVariantLookup }) {
                       });
                     }}>
                     here
-                  </a>
+                  </button>
                   for details
                 </small>
               </div>

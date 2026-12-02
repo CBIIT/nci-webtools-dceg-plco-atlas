@@ -1,6 +1,6 @@
 import { createStore, applyMiddleware, compose } from 'redux';
 import { rootReducer } from './reducers';
-import ReduxThunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { query } from '../services/query';
 
 export const getInitialState = async (skipQuery) => {
@@ -169,7 +169,7 @@ export const getStore = async _ => createStore(
   rootReducer,
   await getInitialState(),
   compose(
-    applyMiddleware(ReduxThunk),
+    applyMiddleware(thunk),
     window.__REDUX_DEVTOOLS_EXTENSION__
       ? window.__REDUX_DEVTOOLS_EXTENSION__({ trace: true })
       : e => e
